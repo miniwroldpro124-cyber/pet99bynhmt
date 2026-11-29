@@ -1,0 +1,9 @@
+# Local unobfuscated source backups (never push clean source to public repo)
+unobf/
+*.unobf.lua
+
+# Local obfuscator, bundler, verifier & upload tools (never push to public repo)
+tools/
+__pycache__/
+*.pyc
+*.pyo
