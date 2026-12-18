@@ -21004,13 +21004,25 @@ return ebgzqifrwa, lebidlyjyf
             return nil
         end
 
+        local function DedupeRigHits(hits)
+            local seen, out = {}, {}
+            for _, entry in ipairs(hits) do
+                local rig, part = entry[1], entry[2]
+                if rig and part and not seen[rig] then
+                    seen[rig] = true
+                    table.insert(out, entry)
+                end
+            end
+            return out
+        end
+
         v_u_27 = 0
         v_u_28 = false
         v_u_33 = false
         v_u_31 = nil
         v_u_32 = 0
         v_u_21 = 0
-        v_u_16 = 1
+        v_u_16 = 0.35
         CameraShakerMain = require(game:GetService("ReplicatedStorage").Util.CameraShaker.Main)
         local value10 = game
         CameraShaker = require(value10:GetService("ReplicatedStorage").Util.CameraShaker)
@@ -21066,14 +21078,21 @@ return ebgzqifrwa, lebidlyjyf
 
         Runtime.guardKey8 = 458738472
 
+        local _lvLastAttack = 0
         function AttackFunction(inputValue)
             if Runtime.localPlayer2.Character.Stun.Value ~= 0 then
                 return
             end
             if Settings["Attack No Animation "] then
+                local _now = os.clock()
+                if _now - _lvLastAttack < 0.08 then
+                    return
+                end
                 local value11 = AttackAOE(inputValue, false)
                 if value11 then
+                    value11 = DedupeRigHits(value11)
                     if #value11 ~= 0 then
+                        _lvLastAttack = _now
                         Runtime.value2:FireServer(0)
                         Runtime.registerHit:FireServer(table.remove(value11, 1)[2], value11)
                         table.clear(value11)
@@ -29306,26 +29325,27 @@ return ebgzqifrwa, lebidlyjyf
             if not x then
                 return
             end
-            if (y - humanoidRootPart.Position).Magnitude <= 8 and x.Health > 0 then
+            if (y - humanoidRootPart.Position).Magnitude <= 30 and x.Health > 0 then
                 Runtime.data44.EnsureFloatForce(humanoidRootPart)
                 Runtime.data44.QuestClaimCount = Runtime.data44.QuestClaimCount + 1
                 pcall(function()
-                    task.wait(2)
+                    task.wait(1)
                     if handler8() then
                         return
                     elseif x.Health <= 0 then
                         return
                     end
-                    for i = 1, 2, 1 do
+                    for i = 1, 5, 1 do
                         pcall(function()
                             CommF:InvokeServer("StartQuest", tostring(value.QuestName), value.Id)
                         end)
-                        task.wait(1)
+                        task.wait(0.5)
                         if handler8() then
                             return
                         elseif x.Health <= 0 then
                             return
                         end
+                        humanoidRootPart.CFrame = CFrame.new(y) * CFrame.new(0, 4, 2)
                     end
                 end)
                 Runtime.data44.QuestClaimCount = Runtime.data44.QuestClaimCount - 1

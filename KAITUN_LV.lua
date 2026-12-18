@@ -5383,13 +5383,25 @@ function AttackAOE(Q, d)
 	end
 	return #I > 0 and I or nil
 end
+-- dedupe: one hit part per rig, prevents multi-part RegisterHit double damage
+local function DedupeRigHits(hits)
+	local seen, out = {}, {}
+	for _, entry in ipairs(hits) do
+		local rig, part = entry[1], entry[2]
+		if rig and part and not seen[rig] then
+			seen[rig] = true
+			table.insert(out, entry)
+		end
+	end
+	return out
+end
 v_u_27 = 0
 v_u_28 = false
 v_u_33 = false
 v_u_31 = nil
 v_u_32 = 0
 v_u_21 = 0
-v_u_16 = 1
+v_u_16 = 0.35
 CameraShakerMain = require(game:GetService("ReplicatedStorage").Util.CameraShaker.Main)
 CameraShaker = require(game:GetService("ReplicatedStorage").Util.CameraShaker)
 function attackMelee(m)
@@ -5399,6 +5411,10 @@ function attackMelee(m)
 	end
 	local d = AttackAOE(m, false)
 	if not d then
+		return
+	end
+	d = DedupeRigHits(d)
+	if #d == 0 then
 		return
 	end
 	m = game.Players.LocalPlayer.Character.Humanoid
@@ -5430,6 +5446,7 @@ function attackMelee(m)
 		end
 	end
 end
+local _lastAttackTick = 0
 AttackFunction = function(G)
 	LPH_ATTRIBUTES(VM(NONE))
 	if t.Character.Stun.Value ~= 0 then
@@ -5438,10 +5455,19 @@ AttackFunction = function(G)
 	if not Settings["Attack No Animation "] then
 		attackMelee(G)
 	else
+		local now = os.clock()
+		if now - _lastAttackTick < 0.08 then
+			return
+		end
 		local m = AttackAOE(G, false)
 		if not m then
 			return
 		end
+		m = DedupeRigHits(m)
+		if #m == 0 then
+			return
+		end
+		_lastAttackTick = now
 		E:FireServer(0)
 		l:FireServer(table.remove(m, 1)[2], m)
 		table.clear(m)
@@ -6531,18 +6557,29 @@ TakeQuestLevel = function()
 	if not B or not C then
 		return
 	end
-	if (H - B.Position).Magnitude <= 8 and C.Health > 0 then
+	local _questFailCount = _G.__STEPH_QUEST_FAILS or 0
+	if (H - B.Position).Magnitude <= 30 and C.Health > 0 then
 		for _ = 1, 5 do
 			CommF:InvokeServer("StartQuest", tostring(V.QuestName), V.Id)
 			for _ = 1, 10 do
 				task.wait(0.1)
 				if GetQuestTitle() then
+					_G.__STEPH_QUEST_FAILS = 0
 					return
 				end
 			end
 			if C.Health <= 0 then
 				return
 			end
+			B.CFrame = CFrame.new(H) * CFrame.new(0, 4, 2)
+		end
+		_G.__STEPH_QUEST_FAILS = _questFailCount + 1
+		if _G.__STEPH_QUEST_FAILS >= 6 then
+			_G.__STEPH_QUEST_FAILS = 0
+			warn("[STEPH HUB] quest NPC unresponsive 6x - hopping server")
+			pcall(function()
+				HopServer()
+			end)
 		end
 	else
 		toTarget(CFrame.new(H) * CFrame.new(0, 4, 2), true)
