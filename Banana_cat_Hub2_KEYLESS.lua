@@ -4,6 +4,17 @@ end
 if not _G.Key or _G.Key == "" then
     _G.Key = "BNNUNIFIEDKEY0000000000000000000A"
 end
+-- shim HTTP backends so the whitelist backend iterator never throws on missing globals
+if syn == nil then syn = {} end
+if http == nil then http = {} end
+if type(request) == "function" then
+    if syn.request == nil then syn.request = request end
+    if http.request == nil then http.request = request end
+    if http_request == nil then http_request = request end
+elseif http_request ~= nil then
+    if syn.request == nil then syn.request = http_request end
+    if http.request == nil then http.request = http_request end
+end
 
 local Features = {}
 local blackScreen, blackScreen2, HttpService, rejectWhitelist, nextEntry2, nextEntry3, nextEntry
@@ -30,17 +41,34 @@ do
     Runtime.features = {}
 
     -- Verify whitelist session
+    function Features.__BNN_TRACE(tag)
+        print("[BNN] " .. tostring(tag) .. " t=" .. tostring(os.clock()))
+    end
+    Runtime.__BNN_TRACE = Features.__BNN_TRACE
     function Features.verifyWhitelistSession()
+        Features.__BNN_TRACE("verify enter")
+        if Runtime.__BNN_KEYLESS_DONE then
+            local body = Runtime.__BNN_KEYLESS_BODY
+            return {}, {}, {}, {}, {}, {}, 0, true, { Success = true, StatusCode = 200, Body = body }, nil, true, nil
+        end
+        Runtime.__BNN_KEYLESS_DONE = true
         local genv = getgenv()
         Runtime.whitelistKey = genv.Key or _G.Key or ""
         Runtime.hardwareId = Runtime.hardwareId or "BNNKEYLESSHWID00000000000000000"
+        Runtime.updateWhitelistStatus = Runtime.updateWhitelistStatus or function() end
+        Runtime.updateWhitelistStatus("Verifying whitelist...")
+        task.wait(0.35)
         local val = Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
             "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
             "val", "val", Runtime.whitelistKey .. Runtime.hardwareId
         ))
         local body = game:GetService("HttpService"):JSONEncode({ success = true, val = val })
+        Runtime.__BNN_KEYLESS_BODY = body
         Runtime.verificationResponse = { Success = true, StatusCode = 200, Body = body }
         Runtime.verificationError = nil
+        Runtime.updateWhitelistStatus("Whitelist verified successfully (0.00s).")
+        Features.__BNN_TRACE("verify forged ok")
+        task.wait(0.15)
         return {}, {}, {}, {}, {}, {}, 0, true, Runtime.verificationResponse, nil, true, nil
     end
 
@@ -64386,7 +64414,9 @@ return ebgzqifrwa, lebidlyjyf
                 end
 
                 function rejectWhitelist(inputValue)
-                    warn("[Chuoi Hub] whitelist path skipped: " .. tostring(inputValue))
+                    warn("[BNN] reject: " .. tostring(inputValue))
+                    warn("  key=" .. tostring(getgenv().Key) .. " hwid=" .. tostring(Runtime.hardwareId))
+                    warn("  verifyOk=" .. tostring(Runtime.value25) .. " body=" .. tostring(Runtime.verificationResponse and Runtime.verificationResponse.Body))
                     return
                 end
 
@@ -65059,6 +65089,7 @@ return ebgzqifrwa, lebidlyjyf
                                     return rejectWhitelist("Whitelist key format is invalid.")
                                 end
                                 Runtime.sharedState10, Runtime.sharedState11, Runtime.sharedState12, Runtime.sharedState13, Runtime.sharedState14, Runtime.sharedState15, Runtime.guardKey10, Runtime.value22, Runtime.value23, Runtime.value24, Runtime.value25 = Features.verifyWhitelistSession()
+                                Features.__BNN_TRACE("chain1 verify returned ok=" .. tostring(Runtime.value25))
                                 if Runtime.value25 and (Runtime.verificationResponse and Runtime.verificationResponse.Body) then
                                     do
                                         local value = table.pack(bit32.band(Runtime.guardState18, 4294967295))
