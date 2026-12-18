@@ -1,9 +1,9 @@
 -- ============================================================================
--- STEPH HUB • KAITUN SUITE (from Lootora Kaitun Edition)
--- Official Discord: https://discord.gg/bwZ5H67KSv
+-- STEPH HUB • KAITUN SUITE (from Lootora Kaitun Edition) - hop + webhook removed
+-- STEPH HUB • no discord, no server hop, no webhook
 -- ============================================================================
-local LOOTORA_DISCORD_URL = "https://discord.gg/ojailbreaks"
-local LOOTORA_DISCORD_SHORT = "discord.gg/ojailbreaks"
+local LOOTORA_DISCORD_URL = "STEPH HUB"
+local LOOTORA_DISCORD_SHORT = "Kaitun Suite"
 
 local __lootoraEnv = (type(getgenv) == "function" and getgenv()) or _G
 
@@ -102,7 +102,7 @@ local DefaultConfig = {
   DisableIslandLOD = false,
   GetMelee = true,
   AutoActiveRaceV4 = true,
-  HopFruits = true,
+  HopFruits = false,
   HopNear = {
     Enabled = false,
     Distance = 500
@@ -123,13 +123,13 @@ local DefaultConfig = {
   SoulGuitar = true,
   FarmBoneForx2EXP = false,
   ["Auto Hop API"] = {
-    RipIndra = true,
-    DoughKing = true,
-    FullMoon = true,
-    Darkbeard = true,
-    SoulReaper = true,
-    CakePrince = true,
-    PirateRaid = true
+    RipIndra = false,
+    DoughKing = false,
+    FullMoon = false,
+    Darkbeard = false,
+    SoulReaper = false,
+    CakePrince = false,
+    PirateRaid = false
   },
   WebhookEnabled = false,
   WebhookUrl = "",
@@ -320,7 +320,7 @@ end
       local tbl5 = Config
 
       if not tbl5 then
-        tbl5 = {Team = "Pirates", FastTween = true, AutoHop = true, HopWhenIdle = true, FpsBoost = true, FpsCap = 25, RemoveSFX = true, BlockAcc = false, BlackScreen = false, ["Buy Haki"] = {Skyjump = true, Buso = true, Soru = true, Observation = true}, CursedDualKatana = true, SoulGuitar = true, FarmBoneForx2EXP = false, ["Auto Hop API"] = {RipIndra = true, DoughKing = true, FullMoon = true, Darkbeard = true, SoulReaper = true, CakePrince = true, PirateRaid = true}, WebhookEnabled = false, WebhookUrl = "", WebhookIntervalMinutes = 5}
+        tbl5 = {Team = "Pirates", FastTween = true, AutoHop = false, HopWhenIdle = false, FpsBoost = true, FpsCap = 25, RemoveSFX = true, BlockAcc = false, BlackScreen = false, ["Buy Haki"] = {Skyjump = true, Buso = true, Soru = true, Observation = true}, CursedDualKatana = true, SoulGuitar = true, FarmBoneForx2EXP = false, ["Auto Hop API"] = {RipIndra = false, DoughKing = false, FullMoon = false, Darkbeard = false, SoulReaper = false, CodePrince = false, PirateRaid = false}, WebhookEnabled = false, WebhookUrl = "", WebhookIntervalMinutes = 5}
       end
       do
         if __lootoraEnv.__LootoraSfxConn then
@@ -781,19 +781,18 @@ end
           end
 
           local function copyLootoraDiscord(onCopied)
-            local link = LOOTORA_DISCORD_URL or "https://discord.gg/bwZ5H67KSv"
             local copied = false
             pcall(function()
               local clipFn = setclipboard or toclipboard or (Clipboard and Clipboard.set) or set_clipboard
               if type(clipFn) == "function" then
-                clipFn(link)
+                clipFn("STEPH HUB")
                 copied = true
               end
             end)
             pcall(function()
               game:GetService("StarterGui"):SetCore("SendNotification", {
-                Title = "Steph Hub • Discord",
-                Text = copied and ("Copied: " .. link) or link,
+                Title = "Steph Hub",
+                Text = "STEPH HUB • Kaitun Suite",
                 Duration = 5
               })
             end)
@@ -1258,8 +1257,8 @@ end
               ZIndex = 82
             })
 
-            -- Quick Discord Pill right on the Dynamic Island
-            local IslandDiscordBtn = mk("TextButton", {
+            -- STEPH HUB pill right on the Dynamic Island
+            local IslandDiscordBtn = mk("TextLabel", {
               Name = "IslandDiscordBtn",
               Parent = DynamicIsland,
               AnchorPoint = Vector2.new(1, 0.5),
@@ -1268,32 +1267,13 @@ end
               BackgroundColor3 = Theme.BrandIndigo,
               BackgroundTransparency = 0.35,
               Font = Theme.FontTitle,
-              Text = "DISCORD",
+              Text = "STEPH",
               TextColor3 = Theme.StarlightLavender,
               TextSize = 9,
-              AutoButtonColor = false,
               ZIndex = 86,
               (mk("UICorner", {CornerRadius = UDim.new(1, 0)})),
               (mk("UIStroke", {Color = Theme.BrandViolet, Thickness = 1, Transparency = 0.42}))
             })
-            IslandDiscordBtn.MouseEnter:Connect(function()
-              playTween(IslandDiscordBtn, {BackgroundTransparency = 0.12}, Theme.Quick)
-            end)
-            IslandDiscordBtn.MouseLeave:Connect(function()
-              playTween(IslandDiscordBtn, {BackgroundTransparency = 0.35}, Theme.Quick)
-            end)
-            IslandDiscordBtn.MouseButton1Click:Connect(function()
-              copyLootoraDiscord(function(copied)
-                IslandDiscordBtn.Text = copied and "COPIED" or "LINKED"
-                IslandDiscordBtn.TextColor3 = Theme.EmeraldMint
-                task.delay(2, function()
-                  if IslandDiscordBtn and IslandDiscordBtn.Parent then
-                    IslandDiscordBtn.Text = "DISCORD"
-                    IslandDiscordBtn.TextColor3 = Theme.StarlightLavender
-                  end
-                end)
-              end)
-            end)
 
             local IslandChevron = mk("ImageLabel", {
               Parent = DynamicIsland,
@@ -1591,7 +1571,7 @@ end
               Size = UDim2.new(0, 165, 0, 14),
               BackgroundTransparency = 1,
               Font = Theme.FontBody,
-              Text = "KAITUN SUITE  •  " .. LOOTORA_DISCORD_SHORT,
+              Text = "STEPH HUB  •  KAITUN SUITE",
               TextColor3 = Theme.TextDim,
               TextSize = 9.5,
               TextXAlignment = Enum.TextXAlignment.Left,
@@ -1657,8 +1637,8 @@ end
               RenderToggleBtn.TextColor3 = Config.BlackScreen and Theme.AmberGold or Theme.CrystalCyan
             end)
 
-            -- Header Discord Copy Pill Button
-            local HeaderDiscordBtn = mk("TextButton", {
+            -- Header brand pill (no discord)
+            local HeaderDiscordBtn = mk("TextLabel", {
               Parent = HeaderBar,
               AnchorPoint = Vector2.new(1, 0.5),
               Position = UDim2.new(1, -48, 0.5, 0),
@@ -1666,10 +1646,9 @@ end
               BackgroundColor3 = Theme.BrandIndigo,
               BackgroundTransparency = 0.25,
               Font = Theme.FontTitle,
-              Text = "✦ JOIN DISCORD",
+              Text = "STEPH HUB",
               TextColor3 = Theme.TextPure,
               TextSize = 10,
-              AutoButtonColor = false,
               ZIndex = 54,
               (mk("UICorner", {CornerRadius = UDim.new(1, 0)})),
               (mk("UIStroke", {Color = Theme.BrandViolet, Thickness = 1.1, Transparency = 0.30}))
@@ -1682,12 +1661,6 @@ end
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(76, 128, 240))
               })
             })
-            HeaderDiscordBtn.MouseEnter:Connect(function()
-              playTween(HeaderDiscordBtn, {BackgroundTransparency = 0.06}, Theme.Quick)
-            end)
-            HeaderDiscordBtn.MouseLeave:Connect(function()
-              playTween(HeaderDiscordBtn, {BackgroundTransparency = 0.25}, Theme.Quick)
-            end)
 
             -- Minimize Button
             local MinimizeBtn = mk("TextButton", {
@@ -2072,7 +2045,7 @@ end
             })
 
             -- ================================================================
-            -- ROW 4: OFFICIAL DISCORD COMMUNITY BAR (https://discord.gg/bwZ5H67KSv)
+            -- ROW 4: STEPH HUB brand bar
             -- ================================================================
             local DiscordCard = createGlassCard(GlassBody, UDim2.new(0, 14, 0, 444), UDim2.new(1, -28, 0, 40), Theme.CrystalCyan)
             mk("Frame", {
@@ -2101,7 +2074,7 @@ end
               BackgroundTransparency = 1,
               Font = Theme.FontBody,
               RichText = true,
-              Text = "<b><font color='#E4D8FF'>LOOTORA COMMUNITY</font></b>  •  <font color='#58C8FF'>" .. LOOTORA_DISCORD_URL .. "</font>",
+              Text = "<b><font color='#E4D8FF'>STEPH HUB</font></b>  •  <font color='#58C8FF'>Kaitun Suite Edition</font>",
               TextColor3 = Theme.TextSub,
               TextSize = 11.5,
               TextTruncate = Enum.TextTruncate.AtEnd,
@@ -2117,7 +2090,7 @@ end
               BackgroundColor3 = Theme.BrandIndigo,
               BackgroundTransparency = 0.15,
               Font = Theme.FontTitle,
-              Text = "COPY DISCORD LINK",
+              Text = "STEPH HUB",
               TextColor3 = Theme.TextPure,
               TextSize = 10,
               AutoButtonColor = false,
@@ -2133,25 +2106,13 @@ end
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(58, 148, 245))
               })
             })
-            FooterDiscordBtn.MouseEnter:Connect(function()
-              playTween(FooterDiscordBtn, {BackgroundTransparency = 0.02}, Theme.Quick)
-            end)
-            FooterDiscordBtn.MouseLeave:Connect(function()
-              playTween(FooterDiscordBtn, {BackgroundTransparency = 0.15}, Theme.Quick)
-            end)
 
             local function triggerDiscordCopyFeedback()
               copyLootoraDiscord(function(copied)
                 local msg = copied and "COPIED TO CLIPBOARD ✓" or "LINK READY ✓"
-                HeaderDiscordBtn.Text = "✦ COPIED ✓"
-                HeaderDiscordBtn.TextColor3 = Theme.EmeraldMint
                 FooterDiscordBtn.Text = msg
                 FooterDiscordBtn.TextColor3 = Theme.EmeraldMint
                 task.delay(2.2, function()
-                  if HeaderDiscordBtn and HeaderDiscordBtn.Parent then
-                    HeaderDiscordBtn.Text = "✦ JOIN DISCORD"
-                    HeaderDiscordBtn.TextColor3 = Theme.TextPure
-                  end
                   if FooterDiscordBtn and FooterDiscordBtn.Parent then
                     FooterDiscordBtn.Text = "COPY DISCORD LINK"
                     FooterDiscordBtn.TextColor3 = Theme.TextPure
@@ -2159,8 +2120,6 @@ end
                 end)
               end)
             end
-            HeaderDiscordBtn.MouseButton1Click:Connect(triggerDiscordCopyFeedback)
-            FooterDiscordBtn.MouseButton1Click:Connect(triggerDiscordCopyFeedback)
 
             for _, card in ipairs({ProfileCard, MissionCard, AuxCard, EngineCard, ArsenalCard, DiscordCard, levelCard, beliCard, fragCard}) do
               card.MouseEnter:Connect(function()
@@ -21109,6 +21068,7 @@ end
                 end
               end
 
+              if true then return {} end
               for i = 1, 100 do
                 local response = game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser"):InvokeServer(i)
 
@@ -21337,7 +21297,7 @@ end
               titleLbl.Size = UDim2.new(1, -110, 0, 20)
               titleLbl.BackgroundTransparency = 1
               titleLbl.Font = Enum.Font.GothamBold
-              titleLbl.Text = "LOOTORA HUB  •  SERVER HOP  •  " .. LOOTORA_DISCORD_SHORT
+              titleLbl.Text = "STEPH HUB  •  SERVER HOP"
               titleLbl.TextColor3 = Color3.fromRGB(224, 212, 255)
               titleLbl.TextSize = 12.5
               titleLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -21853,6 +21813,8 @@ end
                   return true
                 end,
                 Hop = function(endpoint, label)
+                  if true then return false end
+                  -- hop disabled (server-stress cut)
                   if hoppingNow or hopCountdownBusy or isHopTeleportBusy()
                     or (genv2.__LootoraReconnectBusyRunId == currentRunId)
                     or (not isApiEnabled(endpoint)) or isStreakPaused(endpoint) then
@@ -22068,6 +22030,8 @@ end
             end
 
             Hop = function(arg, arg2, reasonOverride)
+              if true then return end
+              -- hop disabled (server-stress cut)
               if hopCountdownBusy or isHopTeleportBusy()
                 or (genv2.__LootoraReconnectBusyRunId == currentRunId) then
                 return
@@ -22793,6 +22757,8 @@ end
             end)
 
             local function fn38()
+              if true then return end
+              -- webhook disabled (server-stress cut)
               if Config.WebhookEnabled then
                 if type(Config.WebhookUrl) ~= "string" then
                   return
@@ -22995,7 +22961,7 @@ end
                   local tbl15 = {username = "Lootora Hub", allowed_mentions = {parse = {}}}
                   local embeds = {}
                   local tbl16 = {
-                    author = {name = "LOOTORA HUB  •  PLAYER PROFILE", url = LOOTORA_DISCORD_URL},
+                    author = {name = "STEPH HUB  •  PLAYER PROFILE"},
                     title = "Lootora Kaitun • Account Overview",
                     url = LOOTORA_DISCORD_URL,
                     description = "Username : ||" .. str13,
@@ -23009,7 +22975,7 @@ end
                   fields[2] = tbl18
                   fields[3] = tbl19
                   tbl16.fields = fields
-                  tbl16.footer = {text = "LOOTORA HUB  •  " .. LOOTORA_DISCORD_SHORT}
+                  tbl16.footer = {text = "STEPH HUB  •  KAITUN SUITE"}
                   tbl16.timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
                   embeds[1] = tbl16
                   tbl15.embeds = embeds
@@ -23080,11 +23046,11 @@ end
             end)
 
             local v16 = StartTick
-            SetTask("MainTask", "Lootora Loaded In " .. (math.floor((tick() - v16) * 1000) .. "ms! • " .. LOOTORA_DISCORD_SHORT))
+            SetTask("MainTask", "Steph Hub Loaded In " .. (math.floor((tick() - v16) * 1000) .. "ms"))
             pcall(function()
               game:GetService("StarterGui"):SetCore("SendNotification", {
-                Title = "Lootora Hub • Loaded",
-                Text = "Discord: " .. LOOTORA_DISCORD_SHORT,
+                Title = "Steph Hub • Loaded",
+                Text = "Kaitun Suite • no server hop • no webhook",
                 Duration = 6
               })
             end)
