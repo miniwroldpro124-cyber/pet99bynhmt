@@ -1,6 +1,6 @@
 -- ============================================================================
--- STEPH HUB • KAITUN SUITE (from Lootora Kaitun Edition) - hop + webhook removed
--- STEPH HUB • no discord, no server hop, no webhook
+-- STEPH HUB • KAITUN SUITE (from Lootora Kaitun Edition)
+-- STEPH HUB
 -- ============================================================================
 local LOOTORA_DISCORD_URL = "STEPH HUB"
 local LOOTORA_DISCORD_SHORT = "Kaitun Suite"
@@ -102,7 +102,7 @@ local DefaultConfig = {
   DisableIslandLOD = false,
   GetMelee = true,
   AutoActiveRaceV4 = true,
-  HopFruits = false,
+  HopFruits = true,
   HopNear = {
     Enabled = false,
     Distance = 500
@@ -123,13 +123,13 @@ local DefaultConfig = {
   SoulGuitar = true,
   FarmBoneForx2EXP = false,
   ["Auto Hop API"] = {
-    RipIndra = false,
-    DoughKing = false,
-    FullMoon = false,
-    Darkbeard = false,
-    SoulReaper = false,
-    CakePrince = false,
-    PirateRaid = false
+    RipIndra = true,
+    DoughKing = true,
+    FullMoon = true,
+    Darkbeard = true,
+    SoulReaper = true,
+    CakePrince = true,
+    PirateRaid = true
   },
   WebhookEnabled = false,
   WebhookUrl = "",
@@ -320,7 +320,7 @@ end
       local tbl5 = Config
 
       if not tbl5 then
-        tbl5 = {Team = "Pirates", FastTween = true, AutoHop = false, HopWhenIdle = false, FpsBoost = true, FpsCap = 25, RemoveSFX = true, BlockAcc = false, BlackScreen = false, ["Buy Haki"] = {Skyjump = true, Buso = true, Soru = true, Observation = true}, CursedDualKatana = true, SoulGuitar = true, FarmBoneForx2EXP = false, ["Auto Hop API"] = {RipIndra = false, DoughKing = false, FullMoon = false, Darkbeard = false, SoulReaper = false, CodePrince = false, PirateRaid = false}, WebhookEnabled = false, WebhookUrl = "", WebhookIntervalMinutes = 5}
+        tbl5 = {Team = "Pirates", FastTween = true, AutoHop = true, HopWhenIdle = true, FpsBoost = true, FpsCap = 25, RemoveSFX = true, BlockAcc = false, BlackScreen = false, ["Buy Haki"] = {Skyjump = true, Buso = true, Soru = true, Observation = true}, CursedDualKatana = true, SoulGuitar = true, FarmBoneForx2EXP = false, ["Auto Hop API"] = {RipIndra = true, DoughKing = true, FullMoon = true, Darkbeard = true, SoulReaper = true, CakePrince = true, PirateRaid = true}, WebhookEnabled = false, WebhookUrl = "", WebhookIntervalMinutes = 5}
       end
       do
         if __lootoraEnv.__LootoraSfxConn then
@@ -21068,7 +21068,6 @@ end
                 end
               end
 
-              if true then return {} end
               for i = 1, 100 do
                 local response = game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser"):InvokeServer(i)
 
@@ -21813,7 +21812,6 @@ end
                   return true
                 end,
                 Hop = function(endpoint, label)
-                  if true then return false end
                   -- hop disabled (server-stress cut)
                   if hoppingNow or hopCountdownBusy or isHopTeleportBusy()
                     or (genv2.__LootoraReconnectBusyRunId == currentRunId)
@@ -22030,7 +22028,6 @@ end
             end
 
             Hop = function(arg, arg2, reasonOverride)
-              if true then return end
               -- hop disabled (server-stress cut)
               if hopCountdownBusy or isHopTeleportBusy()
                 or (genv2.__LootoraReconnectBusyRunId == currentRunId) then
@@ -22757,7 +22754,6 @@ end
             end)
 
             local function fn38()
-              if true then return end
               -- webhook disabled (server-stress cut)
               if Config.WebhookEnabled then
                 if type(Config.WebhookUrl) ~= "string" then
@@ -22958,12 +22954,11 @@ end
                   end
 
                   local str13 = name2 .. ("||" .. ("\nLevel : " .. (str10 .. ("\nRace : " .. (str11 .. (" [" .. (str6 .. ("]" .. ("\nFruits : " .. str12 .. "\nDiscord : " .. LOOTORA_DISCORD_URL)))))))))
-                  local tbl15 = {username = "Lootora Hub", allowed_mentions = {parse = {}}}
+                  local tbl15 = {username = "Steph Hub", allowed_mentions = {parse = {}}}
                   local embeds = {}
                   local tbl16 = {
                     author = {name = "STEPH HUB  •  PLAYER PROFILE"},
-                    title = "Lootora Kaitun • Account Overview",
-                    url = LOOTORA_DISCORD_URL,
+                    title = "Steph Hub Kaitun • Account Overview",
                     description = "Username : ||" .. str13,
                     color = 9133302
                   }
@@ -23050,7 +23045,7 @@ end
             pcall(function()
               game:GetService("StarterGui"):SetCore("SendNotification", {
                 Title = "Steph Hub • Loaded",
-                Text = "Kaitun Suite • no server hop • no webhook",
+                Text = "Kaitun Suite • ready",
                 Duration = 6
               })
             end)

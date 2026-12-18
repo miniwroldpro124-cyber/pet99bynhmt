@@ -46,10 +46,10 @@ getgenv().Configs = {
     ["FPS Limit"] = 60;
     ["Auto Load"] = true;
     ["Boost FPS"] = true;
-    ["Hop Fruits"] = false; -- đã tắt: không hop server
-    ["Hop Near"] = {Enabled = false; Distance = 500;}; -- đã tắt: không hop server
+    ["Hop Fruits"] = true; -- Bật để hop tìm trái 1M lên sea 3
+    ["Hop Near"] = {Enabled = false; Distance = 500;}; -- Hop khi có người chơi khác ở gần
     ["Webhook"] = {
-        ["URL"] = ""; -- đã tắt: không gửi webhook
+        ["URL"] = ""; -- Discord webhook URL; để trống để tắt
         ["Interval"] = 300; -- Gửi báo cáo mỗi 300 giây
     };
 };
